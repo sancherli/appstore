@@ -1,18 +1,22 @@
 {% extends 'main/base.html' %}
-{% load static %}
 
 {% block title %}{{ developer.username }} — AppStore{% endblock %}
 
 {% block content %}
+
     <h2>Разработчик {{ developer.username }}</h2>
+    {% if profile.bio %}
+    <p>{{ profile.bio }}</p>
+{% endif %}
 
-    {% if developer.profile.bio %}
-        <p>{{ developer.profile.bio }}</p>
-    {% endif %}
-    {% if developer.profile.website %}
-        <p>{{ developer.profile.website }}</p>
-    {% endif %}
+{% if profile.website %}
+    <p>Сайт: <a href="{{ profile.website }}">{{ profile.website }}</a></p>
+{% endif %}
 
-    <h3>>Приложения<</h3>
-
+    <h3>Приложения</h3>
+    {% for app in apps %}
+        {% include 'main/_app_card.html' %}
+    {% empty %}
+        <p>У разработчика пока нет приложений.</p>
+    {% endfor %}
 {% endblock %}

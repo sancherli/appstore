@@ -118,11 +118,22 @@ class App(models.Model):
             return 'Бесплатно'
         return f'{self.price} $'
 
+
+    def discount_percent(self):
+        if self.price_before_sale and self.price_before_sale > self.price:
+            return round(
+                (self.price_before_sale - self.price)
+                / self.price_before_sale * 100
+            )
+        return 0
+
+
     def similar_by_price(self):
         return App.objects.filter(
             price__gte=self.price - 10,
             price__lte=self.price + 10,
         ).exclude(pk=self.pk)[:3]
+
 
     def purchase_of(self, user):
         if not user.is_authenticated:

@@ -1,0 +1,24 @@
+{% load store_tags %}
+
+<div class="card mb-2">
+    <div class="card-body">
+        <a href="{{ app.get_absolute_url }}">{{ app.name }}</a>
+        - {{ app.price_label }}
+
+        {% if app.price_before_sale %}
+            <s>{{ app.price_before_sale }} $</s>
+
+            <span style="background-color: #dc3545;
+                         color: white;
+                         padding: 4px 8px;
+                         border-radius: 5px;
+                         font-weight: bold;">
+                -{{ app.discount_percent }}%
+            </span>
+        {% endif %}
+
+        <div>
+            {{ app.rating_avg|stars }}
+        </div>
+    </div>
+</div>

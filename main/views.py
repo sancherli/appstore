@@ -503,9 +503,12 @@ def purchases(request):
 def dev_page(request, username):
     developer = get_object_or_404(User, username=username)
     apps = developer.apps.order_by('-created_at')
+    profile = getattr(developer, 'profile', None)
+
     return render(request, 'main/dev_page.html', {
         'developer': developer,
         'apps': apps,
+        'profile': profile,
     })
 
 
